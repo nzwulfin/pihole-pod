@@ -8,7 +8,7 @@ ARG FTL_VERSION=v6.9
 # renovate: datasource=github-releases depName=pi-hole/pi-hole
 ARG PIHOLE_CORE_VERSION=v6.6
 # renovate: datasource=github-releases depName=pi-hole/web
-ARG PIHOLE_WEB_VERSION=v6.6.1
+ARG PIHOLE_WEB_VERSION=v6.6.2
 
 RUN dnf install -y \
     --setopt=install_weak_deps=False \
@@ -78,15 +78,15 @@ ENV DNSMASQ_USER=pihole
 ENV FTL_CMD=no-daemon
 
 # renovate: datasource=rpm depName=busybox
-ARG BUSYBOX_VERSION=1.38.0-1.1.hum1
+ARG BUSYBOX_VERSION=1.38.0-1.3.hum1
 # renovate: datasource=rpm depName=bash
 ARG BASH_PKG_VERSION=5.3.20-2.hum1
 # renovate: datasource=rpm depName=curl
-ARG CURL_VERSION=8.23.0-3.hum1
+ARG CURL_VERSION=8.24.0-1.hum1
 # renovate: datasource=rpm depName=iproute
 ARG IPROUTE_VERSION=7.3.0-2.hum1
 # renovate: datasource=rpm depName=logrotate
-ARG LOGROTATE_VERSION=3.22.0-6.1.hum1
+ARG LOGROTATE_VERSION=3.22.0-7.hum1
 # renovate: datasource=rpm depName=tzdata
 ARG TZDATA_VERSION=2026f-1.hum1
 # renovate: datasource=rpm depName=util-linux
