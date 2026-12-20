@@ -70,7 +70,7 @@ printf '%s\n' \
 EOF
 
 # Stage 2: runtime image
-FROM registry.access.redhat.com/hi/core-runtime@sha256:b89211eabec2378de257b754643579aabb9b87bc67ed8411dcef0b9ef8142d68
+FROM registry.access.redhat.com/hi/core-runtime@sha256:0f784c962efe617084b41960851e6b897c07579e87234e4580954fc48da591a9
 
 USER root
 
