@@ -113,9 +113,9 @@ jobs:
 
       - name: Gravity database is populated
         run: |
-          count=$(podman exec test-pihole pihole-FTL sqlite3 /etc/pihole/gravity.db "SELECT COUNT(*) FROM gravity;")
-          echo "Gravity domains: ${count}"
-          [[ ${count} -gt 0 ]] || { echo "FAIL: gravity database is empty"; exit 1; }
+          list=$(podman exec test-pihole pihole-FTL sqlite3 /etc/pihole/gravity.db "SELECT address FROM adlist;")
+          echo "Gravity domains: ${list}"
+          [[ "$list" =="https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts" ]] || { echo "FAIL: gravity database empty after updateGravity"; exit 1; }
           echo "PASS"
 
       - name: Blocklist blocks expected domain
