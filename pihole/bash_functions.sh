@@ -50,7 +50,8 @@ install_logrotate() {
 migrate_gravity() {
     echo "  [i] Gravity migration checks"
     gravityDBfile=$(getFTLConfigValue files.gravity)
-
+    BLOCKLISTS=()
+    
     if [ ! -f "${gravityDBfile}" ]; then
         echo "  [i] ${gravityDBfile} does not exist (Likely due to a fresh volume). This is a required file for Pi-hole to operate."
         echo "  [i] Creating the gravity database and adding the default blocklist"
