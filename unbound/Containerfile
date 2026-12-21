@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/hi/unbound@sha256:034c70484edaf626abeba45fd0334c0da546d88057a2eb00eaa4a6e91b65127c
+FROM registry.access.redhat.com/hi/unbound@sha256:2d1b80b610b819ba3d7f511c4ad60e61aa191384064a3f928b9f61db2aa53ed4
 
 COPY unbound-pihole.conf /etc/unbound/conf.d
 
