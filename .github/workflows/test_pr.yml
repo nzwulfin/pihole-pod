@@ -115,7 +115,7 @@ jobs:
         run: |
           list=$(podman exec test-pihole pihole-FTL sqlite3 /etc/pihole/gravity.db "SELECT address FROM adlist;")
           echo "Gravity domains: ${list}"
-          [[ "$list" =="https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts" ]] || { echo "FAIL: gravity database empty after updateGravity"; exit 1; }
+          [[ "$list" == "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts" ]] || { echo "FAIL: gravity database empty after updateGravity"; exit 1; }
           echo "PASS"
 
       - name: Blocklist blocks expected domain
@@ -141,7 +141,7 @@ jobs:
           sleep 3 # give FTL a moment to reload the regenerated gravity.db
           list=$(podman exec test-pihole pihole-FTL sqlite3 /etc/pihole/gravity.db "SELECT address FROM adlist;")
           echo "Gravity domains: ${list}"
-          [[ "$list" =="https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts" ]] || { echo "FAIL: gravity database empty after updateGravity"; exit 1; }
+          [[ "$list" == "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts" ]] || { echo "FAIL: gravity database empty after updateGravity"; exit 1; }
           echo "PASS"
 
       - name: Blocklist still blocks after update
