@@ -51,8 +51,8 @@ migrate_gravity() {
     echo "  [i] Gravity migration checks"
     gravityDBfile=$(getFTLConfigValue files.gravity)
 
-    if [[ ! -f /etc/pihole/adlists.list ]]; then
-        echo "  [i] No adlist file found, creating one with a default blocklist"
+    if [ ! -f "${gravityDBfile}" ]; then
+        echo "  [i] ${gravityDBfile} does not exist (Likely due to a fresh volume). This is a required file for Pi-hole to operate."
         echo "  [i] Creating the gravity database and adding the default blocklist"
 
         # pihole v6.7 dropped migration from v5 support which dropped the old adlist
@@ -61,11 +61,7 @@ migrate_gravity() {
         /opt/pihole/gravity.sh --newdb
         /opt/pihole/gravity.sh --addadlist "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts"
         
-        echo "  [i] Gravity will now be run to populate the database"    fi
-
-    if [ ! -f "${gravityDBfile}" ]; then
-        echo "  [i] ${gravityDBfile} does not exist (Likely due to a fresh volume). This is a required file for Pi-hole to operate."
-        echo "  [i] Gravity will now be run to create the database"
+        echo "  [i] Gravity will now be run to populate the database"
         pihole -g
     else
         echo "  [i] Existing gravity database found - schema will be upgraded if necessary"
